@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+    <title>Search bar</title>
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #00d2ff, #3a7bd5); 
+            --dark-bg-gradient: radial-gradient(circle at center, #1e293b 0%, #020617 100%); 
+            --input-bg: rgba(30, 41, 59, 0.7); 
+            --soft-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
+            --accent-glow: 0 0 25px rgba(0, 210, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--dark-bg-gradient); 
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            padding: 20px; 
+        }
+
+        .search-wrapper {
+            position: relative;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .search-input {
+            outline: none;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            padding: 10px;
+            width: 60px; 
+            height: 60px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-size: 17px;
+            background-color: var(--input-bg);
+            backdrop-filter: blur(5px);
+            box-shadow: var(--soft-shadow);
+            color: #ffffff;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .search-wrapper.active .search-input {
+            width: 400px;
+            max-width: calc(100vw - 40px); 
+            padding-left: 25px;
+            padding-right: 75px;
+            border: 2px solid #00d2ff; 
+            box-shadow: var(--accent-glow), var(--soft-shadow);
+            background-color: rgba(30, 41, 59, 0.9);
+        }
+
+        .search-wrapper.active .search-input::placeholder {
+            opacity: 1;
+            transition-delay: 0.2s; 
+        }
+
+        .search-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            background: var(--primary-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: 0;
+            right: 0;
+            cursor: pointer;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+        }
+
+        .search-btn:active {
+            transform: scale(0.95);
+        }
+
+        .fa-magnifying-glass {
+            color: #ffffff;
+            font-size: 22px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 480px) {
+            .search-wrapper.active .search-input {
+                width: calc(100vw - 40px);
+                font-size: 16px;
+            }
+            .search-input {
+                width: 50px;
+                height: 50px;
+            }
+            .search-btn {
+                width: 50px;
+                height: 50px;
+            }
+            .search-wrapper {
+                height: 50px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="search-wrapper" id="search-container">
+       
+        <input class="search-input" type="text" placeholder="Bạn đang tìm gì?..." id="search-input" />
+
+        <button class="search-btn" id="search-btn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        
+    </div>
+
+    <script>
+        const container = document.getElementById('search-container');
+        const input = document.getElementById('search-input');
+        const btn = document.getElementById('search-btn');
+
+        btn.addEventListener('click', function() {
+            const isActive = container.classList.contains('active');
+            if (isActive) {
+                container.classList.remove('active');
+                input.value = ''; 
+                input.blur();    
+            } else {
+                container.classList.add('active');
+                input.focus();   
+            }
+        });
+
+    </script>
+</body>
+
+</html>
